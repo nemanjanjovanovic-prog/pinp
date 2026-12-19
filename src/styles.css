@@ -630,6 +630,101 @@ html, body, #app {
   background: rgba(236, 72, 153, 0.5);
 }
 
+/* Bottom Right: Floating Controls Quick-Lookup Card */
+.hud-bottom-right {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  padding: 9px 11px;
+  min-width: 196px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.hud-bottom-right.collapsed {
+  min-width: auto;
+  padding: 7px 11px;
+}
+
+.hud-bottom-right.collapsed .controls-body {
+  display: none;
+}
+
+.controls-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.controls-title {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pinp-pink-bright);
+}
+
+.controls-toggle {
+  cursor: pointer;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+
+.controls-toggle:hover {
+  border-color: var(--pinp-cyan);
+  color: #fff;
+}
+
+.controls-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.ctrl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+
+.ctrl-row kbd {
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+}
+
+.ctrl-row.ctrl-highlight {
+  background: rgba(34, 211, 238, 0.14);
+  border: 1px solid rgba(34, 211, 238, 0.55);
+  color: #a5f3fc;
+  font-weight: 800;
+  padding: 4px 6px;
+}
+
+.ctrl-row.ctrl-highlight kbd {
+  background: rgba(34, 211, 238, 0.25);
+  border-color: var(--pinp-cyan);
+  color: #ecfeff;
+}
+
 .credits-list {
   width: 100%;
   text-align: center;

@@ -207,6 +207,22 @@ export class UIManager {
             <button class="shoot-btn" id="btn-shoot">HOLD TO SHOOT</button>
           </div>
         </div>
+
+        <div class="chalk-panel hud-bottom-right" id="controls-panel">
+          <div class="controls-header">
+            <span class="controls-title">Controls</span>
+            <button class="controls-toggle" id="btn-controls-toggle" title="Show/Hide Controls">Hide</button>
+          </div>
+          <div class="controls-body" id="controls-body">
+            <div class="ctrl-row"><span>Aim</span><kbd>Drag</kbd> / <kbd>A</kbd><kbd>D</kbd></div>
+            <div class="ctrl-row ctrl-highlight"><span>Fine Aim</span><kbd>Hold Ctrl</kbd></div>
+            <div class="ctrl-row"><span>Shoot</span><kbd>Hold Space</kbd></div>
+            <div class="ctrl-row"><span>Orbit</span><kbd>R-Drag</kbd> · <kbd>R</kbd> Reset</div>
+            <div class="ctrl-row"><span>Zoom</span><kbd>Scroll</kbd> / <kbd>W</kbd><kbd>S</kbd></div>
+            <div class="ctrl-row"><span>Overhead</span><kbd>V</kbd></div>
+            <div class="ctrl-row"><span>Powerup</span><kbd>1</kbd>–<kbd>3</kbd></div>
+          </div>
+        </div>
       </div>
     `;
 
@@ -236,6 +252,15 @@ export class UIManager {
     this.resumeBtn = this.root.querySelector('#btn-resume')!;
     this.winnerTitle = this.root.querySelector('#winner-title')!;
     this.winnerSub = this.root.querySelector('#winner-sub')!;
+
+    // Collapsible floating controls quick-lookup card
+    const controlsPanel = this.root.querySelector('#controls-panel')!;
+    const controlsToggle = this.root.querySelector('#btn-controls-toggle') as HTMLButtonElement;
+    controlsToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const collapsed = controlsPanel.classList.toggle('collapsed');
+      controlsToggle.textContent = collapsed ? 'Show' : 'Hide';
+    });
 
     // Event wiring
     this.screenIntro.addEventListener('click', () => this.cb.onDismissIntro());
